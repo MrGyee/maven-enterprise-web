@@ -39,9 +39,9 @@ export default async function Home() {
     <>
       <Hero images={heroBanners} whatsappNumber={businessInfo.whatsappNumber} />
       <TrustBadges />
-      <WhyChooseUs />
       <FeaturedCategories />
       <FeaturedProducts />
+      <WhyChooseUs />
       <InstallationServices />
       <TradeBanner />
       <ProjectsGallerySection />
