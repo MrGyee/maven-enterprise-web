@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/hero";
+import { TrustBadges } from "@/components/home/trust-badges";
 import { WhyChooseUs } from "@/components/home/why-choose-us";
 import { FeaturedCategories } from "@/components/home/featured-categories";
 import { FeaturedProducts } from "@/components/home/featured-products";
@@ -37,6 +38,7 @@ export default async function Home() {
   return (
     <>
       <Hero images={heroBanners} whatsappNumber={businessInfo.whatsappNumber} />
+      <TrustBadges />
       <WhyChooseUs />
       <FeaturedCategories />
       <FeaturedProducts />

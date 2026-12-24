@@ -1,4 +1,5 @@
 import { Header } from "@/components/layout/header";
+import { TopContactBar } from "@/components/layout/top-contact-bar";
 import { Footer } from "@/components/layout/footer";
 import { WhatsAppFloatButton } from "@/components/layout/whatsapp-float-button";
 import { StickyMobileCta } from "@/components/layout/sticky-mobile-cta";
@@ -15,6 +16,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     <CartProvider>
       <JsonLd data={localBusinessJsonLd} />
       <CookieConsent />
+      <TopContactBar />
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />
