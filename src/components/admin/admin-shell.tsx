@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { AdminSidebar } from "@/components/admin/admin-sidebar";
 import { LogoutButton } from "@/components/admin/logout-button";
+import { ThemeToggle } from "@/components/shared/theme-toggle";
 
 export function AdminShell({ email, children }: { email: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -51,6 +52,7 @@ export function AdminShell({ email, children }: { email: string; children: React
           </div>
           <div className="flex items-center gap-3">
             <span className="hidden text-xs text-muted-foreground sm:inline">{email}</span>
+            <ThemeToggle />
             <LogoutButton />
           </div>
         </header>

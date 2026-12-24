@@ -30,6 +30,7 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { CartBadge } from "@/components/cart/cart-badge";
+import { ThemeToggle } from "@/components/shared/theme-toggle";
 import type { Category, Service } from "@/lib/data/types";
 import { solutionAudiences } from "@/lib/solutions";
 
@@ -205,6 +206,7 @@ export function HeaderNav({ categories, services }: { categories: Category[]; se
         </NavigationMenu>
 
         <div className="hidden items-center gap-2 lg:flex">
+          <ThemeToggle />
           <CartBadge />
           <Link href="/quote" className={cn(buttonVariants({}), "ml-2")}>
             Request Quotation
@@ -212,6 +214,7 @@ export function HeaderNav({ categories, services }: { categories: Category[]; se
         </div>
 
         <div className="flex items-center gap-1 lg:hidden">
+          <ThemeToggle />
           <CartBadge />
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger render={<Button variant="ghost" size="icon" />}>
