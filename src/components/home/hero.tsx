@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight, ChevronDown, MessageCircle } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { buildWhatsappLink, defaultWhatsappMessage } from "@/lib/whatsapp";
@@ -28,7 +28,7 @@ export function Hero({
   }, [heroImages.length]);
 
   return (
-    <section className="relative flex min-h-[70vh] items-center overflow-hidden bg-foreground">
+    <section className="relative flex min-h-[80vh] items-center overflow-hidden bg-foreground">
       <div className="absolute inset-0">
         <AnimatePresence initial={false}>
           <motion.div
@@ -109,7 +109,36 @@ export function Hero({
             WhatsApp Us
           </a>
         </motion.div>
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5 }}
+          className="mt-6 text-sm text-white/70"
+        >
+          Not sure how much material you need?{" "}
+          <Link href="/calculators" className="font-semibold text-gold underline-offset-4 hover:underline">
+            Try our free calculators
+            <ArrowRight className="ml-1 inline size-3.5" />
+          </Link>
+        </motion.p>
       </div>
+
+      <button
+        type="button"
+        onClick={() =>
+          window.scrollBy({ top: window.innerHeight * 0.8, behavior: "smooth" })
+        }
+        aria-label="Scroll down to explore"
+        className="absolute bottom-16 left-1/2 hidden -translate-x-1/2 text-white/70 transition-colors hover:text-white sm:block"
+      >
+        <motion.span
+          animate={{ y: [0, 6, 0] }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+          className="block"
+        >
+          <ChevronDown className="size-6" />
+        </motion.span>
+      </button>
 
       <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 gap-2">
         {heroImages.map((_, i) => (
