@@ -3,6 +3,8 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getCategoryBySlug } from "@/lib/data/categories";
 import { getProductsByCategory } from "@/lib/data/products";
+import { getBrands } from "@/lib/data/brands";
+import { getBusinessInfo } from "@/lib/data/business-info";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { ProductCategoryBrowser } from "@/components/products/product-category-browser";
 
@@ -32,7 +34,11 @@ export default async function CategoryPage({
   const category = await getCategoryBySlug(categorySlug);
   if (!category) notFound();
 
-  const products = await getProductsByCategory(category.slug);
+  const [products, brands, businessInfo] = await Promise.all([
+    getProductsByCategory(category.slug),
+    getBrands(),
+    getBusinessInfo(),
+  ]);
 
   return (
     <div className="pb-14">
@@ -50,7 +56,12 @@ export default async function CategoryPage({
       </div>
 
       <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
-        <ProductCategoryBrowser category={category} products={products} />
+        <ProductCategoryBrowser
+          category={category}
+          products={products}
+          brands={brands}
+          whatsappNumber={businessInfo.whatsappNumber}
+        />
       </div>
     </div>
   );

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Wrench, PackageCheck, ArrowRight } from "lucide-react";
 import { getCategoryBySlug, getSubcategory } from "@/lib/data/categories";
 import { getProductBySlug, getRelatedProducts } from "@/lib/data/products";
+import { getBrands } from "@/lib/data/brands";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { ProductGallery } from "@/components/products/product-gallery";
 import { ProductCard } from "@/components/products/product-card";
@@ -55,6 +56,8 @@ export default async function ProductDetailPage({
   const subcategory = await getSubcategory(product.categorySlug, product.subcategorySlug);
   const related = await getRelatedProducts(product);
   const businessInfo = await getBusinessInfo();
+  const brands = await getBrands();
+  const brandBySlug = new Map(brands.map((b) => [b.slug, b.name]));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -173,7 +176,12 @@ export default async function ProductDetailPage({
           <h2 className="font-heading text-2xl font-semibold text-foreground">Related Products</h2>
           <div className="mt-6 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
             {related.map((p) => (
-              <ProductCard key={p.slug} product={p} />
+              <ProductCard
+                key={p.slug}
+                product={p}
+                brandName={p.brandSlug ? brandBySlug.get(p.brandSlug) : undefined}
+                whatsappNumber={businessInfo.whatsappNumber}
+              />
             ))}
           </div>
         </div>

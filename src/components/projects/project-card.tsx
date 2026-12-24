@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin } from "lucide-react";
+import { MapPin, Image as ImageIcon } from "lucide-react";
 import type { Project } from "@/lib/data/types";
 import { Badge } from "@/components/ui/badge";
 
@@ -14,6 +14,9 @@ const categoryLabel: Record<Project["category"], string> = {
 
 export function ProjectCard({ project }: { project: Project }) {
   const image = project.afterImages[0] ?? project.beforeImage;
+  const totalImages = 1 + project.afterImages.length; // before + every after shot
+  const morePhotos = totalImages - 1; // the card already shows one of them
+
   return (
     <Link
       href={`/projects/${project.slug}`}
@@ -28,6 +31,11 @@ export function ProjectCard({ project }: { project: Project }) {
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <Badge className="absolute left-3 top-3">{categoryLabel[project.category]}</Badge>
+        {morePhotos > 0 && (
+          <span className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-background/90 px-2 py-1 text-xs font-medium text-foreground shadow">
+            <ImageIcon className="size-3.5" />+{morePhotos}
+          </span>
+        )}
       </div>
       <div className="flex flex-1 flex-col gap-2 p-5">
         <h3 className="font-heading text-lg font-semibold text-foreground group-hover:text-primary">

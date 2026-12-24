@@ -1,11 +1,19 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getFeaturedProducts } from "@/lib/data/products";
+import { getBrands } from "@/lib/data/brands";
+import { getBusinessInfo } from "@/lib/data/business-info";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { ProductCard } from "@/components/products/product-card";
 
 export async function FeaturedProducts() {
-  const products = (await getFeaturedProducts()).slice(0, 8);
+  const [productsRaw, brands, businessInfo] = await Promise.all([
+    getFeaturedProducts(),
+    getBrands(),
+    getBusinessInfo(),
+  ]);
+  const products = productsRaw.slice(0, 8);
+  const brandBySlug = new Map(brands.map((b) => [b.slug, b.name]));
   return (
     <section className="bg-secondary/40 py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -21,7 +29,12 @@ export async function FeaturedProducts() {
         </div>
         <div className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
           {products.map((product) => (
-            <ProductCard key={product.slug} product={product} />
+            <ProductCard
+              key={product.slug}
+              product={product}
+              brandName={product.brandSlug ? brandBySlug.get(product.brandSlug) : undefined}
+              whatsappNumber={businessInfo.whatsappNumber}
+            />
           ))}
         </div>
       </div>

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
-import type { Category, Product } from "@/lib/data/types";
+import type { Brand, Category, Product } from "@/lib/data/types";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { ProductCard } from "@/components/products/product-card";
@@ -10,12 +10,17 @@ import { ProductCard } from "@/components/products/product-card";
 export function ProductCategoryBrowser({
   category,
   products,
+  brands,
+  whatsappNumber,
 }: {
   category: Category;
   products: Product[];
+  brands: Brand[];
+  whatsappNumber: string;
 }) {
   const [subcategory, setSubcategory] = useState("all");
   const [search, setSearch] = useState("");
+  const brandBySlug = useMemo(() => new Map(brands.map((b) => [b.slug, b.name])), [brands]);
 
   const filtered = useMemo(() => {
     return products.filter((product) => {
@@ -76,7 +81,12 @@ export function ProductCategoryBrowser({
       ) : (
         <div className="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
           {filtered.map((product) => (
-            <ProductCard key={product.slug} product={product} />
+            <ProductCard
+              key={product.slug}
+              product={product}
+              brandName={product.brandSlug ? brandBySlug.get(product.brandSlug) : undefined}
+              whatsappNumber={whatsappNumber}
+            />
           ))}
         </div>
       )}

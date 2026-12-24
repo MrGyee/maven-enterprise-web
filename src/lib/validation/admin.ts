@@ -42,6 +42,7 @@ export const productAdminSchema = z.object({
   priceUnit: z.string().trim().optional(),
   stockStatus: z.enum(["in_stock", "made_to_order", "out_of_stock"]),
   installationAvailable: z.boolean(),
+  brandSlug: z.string().trim().optional(),
   featured: z.boolean(),
 });
 export type ProductAdminValues = z.infer<typeof productAdminSchema>;

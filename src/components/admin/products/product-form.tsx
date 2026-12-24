@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import type { ProductAdminValues } from "@/lib/validation/admin";
 import { createProduct, updateProduct } from "@/app/actions/admin/products";
-import type { Category, Product } from "@/lib/data/types";
+import type { Brand, Category, Product } from "@/lib/data/types";
 import { FormField } from "@/components/shared/form-field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -25,9 +25,11 @@ const selectClassName =
 
 export function ProductForm({
   categories,
+  brands,
   product,
 }: {
   categories: Category[];
+  brands: Brand[];
   product?: Product;
 }) {
   const router = useRouter();
@@ -72,6 +74,7 @@ export function ProductForm({
     const sanitized = {
       ...values,
       price: typeof values.price === "number" && Number.isNaN(values.price) ? undefined : values.price,
+      brandSlug: values.brandSlug || undefined,
     };
     const result = product
       ? await updateProduct(product.slug, sanitized)
@@ -198,6 +201,16 @@ export function ProductForm({
               <option value="in_stock">In Stock</option>
               <option value="made_to_order">Made to Order</option>
               <option value="out_of_stock">Out of Stock</option>
+            </select>
+          </FormField>
+          <FormField label="Brand (optional)" htmlFor="brandSlug">
+            <select id="brandSlug" className={selectClassName} {...register("brandSlug")}>
+              <option value="">— No brand —</option>
+              {brands.map((brand) => (
+                <option key={brand.slug} value={brand.slug}>
+                  {brand.name}
+                </option>
+              ))}
             </select>
           </FormField>
           <label className="flex items-center gap-2 text-sm text-foreground">
