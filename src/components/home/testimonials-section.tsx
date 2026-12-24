@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
-import { Star, ChevronLeft, ChevronRight } from "lucide-react";
+import { Star, ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import type { Testimonial } from "@/lib/data/types";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Button } from "@/components/ui/button";
@@ -50,7 +50,8 @@ export function TestimonialsSection({ testimonials }: { testimonials: Testimonia
               key={testimonial.id}
               className="min-w-0 flex-[0_0_100%] rounded-2xl border border-border bg-card p-6 sm:flex-[0_0_48%] lg:flex-[0_0_32%]"
             >
-              <div className="flex gap-0.5 text-gold">
+              <Quote className="size-7 text-primary/30" fill="currentColor" strokeWidth={0} />
+              <div className="mt-2 flex gap-0.5 text-gold">
                 {Array.from({ length: testimonial.rating }).map((_, i) => (
                   <Star key={i} className="size-4" fill="currentColor" strokeWidth={0} />
                 ))}

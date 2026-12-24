@@ -1,6 +1,9 @@
 import { ShieldCheck, Wrench, Truck, BadgePercent, Users, HeadphonesIcon } from "lucide-react";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { AnimatedCounter } from "@/components/shared/animated-counter";
+import { getProjects } from "@/lib/data/projects";
+import { getProducts } from "@/lib/data/products";
+import { getCategories } from "@/lib/data/categories";
 
 const reasons = [
   { icon: ShieldCheck, title: "Quality-Assured Products", description: "Sourced from trusted local and international brands, backed by manufacturer warranties." },
@@ -11,14 +14,20 @@ const reasons = [
   { icon: HeadphonesIcon, title: "Responsive Support", description: "Fast WhatsApp and phone support from quotation through aftercare." },
 ];
 
-const stats = [
-  { value: 12, suffix: "+", label: "Years in Business" },
-  { value: 850, suffix: "+", label: "Projects Completed" },
-  { value: 2400, suffix: "+", label: "Happy Clients" },
-  { value: 40, suffix: "+", label: "Product Categories" },
-];
+export async function WhyChooseUs() {
+  const [projects, products, categories] = await Promise.all([
+    getProjects(),
+    getProducts(),
+    getCategories(),
+  ]);
 
-export function WhyChooseUs() {
+  const stats = [
+    { value: 10, suffix: "+", label: "Years in Business" },
+    { value: projects.length, suffix: "+", label: "Projects Completed" },
+    { value: products.length, suffix: "+", label: "Products Stocked" },
+    { value: categories.length, suffix: "+", label: "Product Categories" },
+  ];
+
   return (
     <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       <SectionHeading
