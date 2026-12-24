@@ -76,9 +76,8 @@ export function ProductCard({
           whatsappNumber={whatsappNumber}
           message={buildProductWhatsappMessage(product.name)}
           label="WhatsApp"
-          variant="outline"
           size="sm"
-          className="w-full bg-transparent"
+          className="w-full"
         />
       </div>
     </div>
