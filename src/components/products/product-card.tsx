@@ -5,6 +5,7 @@ import type { Product } from "@/lib/data/types";
 import { Badge } from "@/components/ui/badge";
 import { AddToQuoteButton } from "@/components/cart/add-to-quote-button";
 import { WhatsappCtaButton } from "@/components/shared/whatsapp-cta-button";
+import { ProductQuickActions } from "@/components/products/product-quick-actions";
 import { buildProductWhatsappMessage } from "@/lib/whatsapp";
 
 const stockLabel: Record<Product["stockStatus"], string> = {
@@ -50,6 +51,7 @@ export function ProductCard({
               <Wrench className="size-3.5" />
             </span>
           )}
+          <ProductQuickActions product={product} />
         </div>
         <div className="flex flex-1 flex-col gap-1 p-4 pb-0">
           {brandName && (
